@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Chronos - Liquid Glass Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%230a0a0f' width='512' height='512' rx='100'/><text y='350' font-size='300' x='50%' text-anchor='middle'>⌚</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="background">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="gradient-overlay"></div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 class="app-title">
+                    <span class="title-icon">⌚</span>
+                    <span class="title-text">Chronos</span>
+                </h1>
+                <div class="date-display" id="currentDate"></div>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <nav class="tab-navigation">
+                <button class="tab-btn active" data-tab="clock">
+                    <span class="tab-icon">🕐</span>
+                    <span class="tab-label">Clock</span>
+                </button>
+                <button class="tab-btn" data-tab="alarm">
+                    <span class="tab-icon">⏰</span>
+                    <span class="tab-label">Alarm</span>
+                </button>
+                <button class="tab-btn" data-tab="world">
+                    <span class="tab-icon">🌍</span>
+                    <span class="tab-label">World</span>
+                </button>
+                <button class="tab-btn" data-tab="stopwatch">
+                    <span class="tab-icon">⏱️</span>
+                    <span class="tab-label">Stopwatch</span>
+                </button>
+                <button class="tab-btn" data-tab="timer">
+                    <span class="tab-icon">⏳</span>
+                    <span class="tab-label">Timer</span>
+                </button>
+            </nav>
+
+            <!-- Tab Panels -->
+            <div class="tab-panels">
+                <!-- Clock Panel -->
+                <div class="tab-panel active" id="clock-panel">
+                    <div class="clock-container">
+                        <!-- Analog Clock -->
+                        <div class="analog-clock">
+                            <div class="clock-face">
+                                <div class="hour-markers"></div>
+                                <div class="minute-markers"></div>
+                                <div class="center-dot"></div>
+                                <div class="hand hour-hand" id="hourHand"></div>
+                                <div class="hand minute-hand" id="minuteHand"></div>
+                                <div class="hand second-hand" id="secondHand"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Digital Clock -->
+                        <div class="digital-clock">
+                            <div class="time-display" id="digitalTime">
+                                <span class="hours" id="digitalHours">00</span>
+                                <span class="separator">:</span>
+                                <span class="minutes" id="digitalMinutes">00</span>
+                                <span class="separator">:</span>
+                                <span class="seconds" id="digitalSeconds">00</span>
+                            </div>
+                            <div class="ampm-display" id="ampm">AM</div>
+                        </div>
+
+                        <!-- Toggle Buttons -->
+                        <div class="clock-controls">
+                            <button class="control-btn" id="toggleFormat" title="Toggle 12/24 Hour">
+                                <span>12/24</span>
+                            </button>
+                            <button class="control-btn" id="toggleAnalog" title="Toggle Analog/Digital">
+                                <span>🔄</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alarm Panel -->
+                <div class="tab-panel" id="alarm-panel">
+                    <div class="panel-header">
+                        <h2>Alarms</h2>
+                        <button class="add-btn" id="addAlarmBtn">
+                            <span>+</span>
+                        </button>
+                    </div>
+                    <div class="alarms-list" id="alarmsList">
+                        <div class="empty-state">
+                            <span class="empty-icon">⏰</span>
+                            <p>No alarms set</p>
+                            <span class="empty-hint">Tap + to add an alarm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- World Clock Panel -->
+                <div class="tab-panel" id="world-panel">
+                    <div class="panel-header">
+                        <h2>World Clock</h2>
+                        <button class="add-btn" id="addCityBtn">
+                            <span>+</span>
+                        </button>
+                    </div>
+                    <div class="cities-list" id="citiesList">
+                        <div class="city-card" data-city="local">
+                            <div class="city-info">
+                                <span class="city-name">Local Time</span>
+                                <span class="city-timezone" id="localTimezone">--</span>
+                            </div>
+                            <div class="city-time" id="localCityTime">--:--</div>
+                            <div class="city-date" id="localCityDate">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stopwatch Panel -->
+                <div class="tab-panel" id="stopwatch-panel">
+                    <div class="stopwatch-container">
+                        <div class="stopwatch-display">
+                            <div class="sw-time" id="swTime">00:00:00</div>
+                            <div class="sw-milliseconds" id="swMilliseconds">.00</div>
+                        </div>
+                        <div class="sw-laps" id="swLaps"></div>
+                        <div class="sw-controls">
+                            <button class="sw-btn reset" id="swReset">
+                                <span>↺</span>
+                                <span class="btn-label">Reset</span>
+                            </button>
+                            <button class="sw-btn lap" id="swLap">
+                                <span>⏱</span>
+                                <span class="btn-label">Lap</span>
+                            </button>
+                            <button class="sw-btn start" id="swStart">
+                                <span>▶</span>
+                                <span class="btn-label">Start</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Panel -->
+                <div class="tab-panel" id="timer-panel">
+                    <div class="timer-container">
+                        <div class="timer-inputs" id="timerInputs">
+                            <div class="timer-input-group">
+                                <input type="number" id="timerHours" min="0" max="23" value="0" placeholder="00">
+                                <label>Hours</label>
+                            </div>
+                            <span class="timer-separator">:</span>
+                            <div class="timer-input-group">
+                                <input type="number" id="timerMinutes" min="0" max="59" value="5" placeholder="00">
+                                <label>Minutes</label>
+                            </div>
+                            <span class="timer-separator">:</span>
+                            <div class="timer-input-group">
+                                <input type="number" id="timerSeconds" min="0" max="59" value="0" placeholder="00">
+                                <label>Seconds</label>
+                            </div>
+                        </div>
+                        <div class="timer-display" id="timerDisplay" style="display: none;">
+                            <div class="timer-time" id="timerTime">00:00:00</div>
+                        </div>
+                        <div class="timer-progress">
+                            <svg class="progress-ring" viewBox="0 0 200 200">
+                                <circle class="progress-ring-bg" cx="100" cy="100" r="90"/>
+                                <circle class="progress-ring-fill" id="timerProgress" cx="100" cy="100" r="90"/>
+                            </svg>
+                        </div>
+                        <div class="timer-controls">
+                            <button class="timer-btn cancel" id="timerCancel" style="display: none;">
+                                <span>✕</span>
+                                <span class="btn-label">Cancel</span>
+                            </button>
+                            <button class="timer-btn pause" id="timerPause" style="display: none;">
+                                <span>⏸</span>
+                                <span class="btn-label">Pause</span>
+                            </button>
+                            <button class="timer-btn start" id="timerStart">
+                                <span>▶</span>
+                                <span class="btn-label">Start</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Alarm Modal -->
+        <div class="modal" id="alarmModal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>New Alarm</h3>
+                    <button class="modal-close" id="closeAlarmModal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="time-picker">
+                        <div class="picker-column" id="alarmHourPicker">
+                            <!-- Hours will be generated -->
+                        </div>
+                        <div class="picker-divider">:</div>
+                        <div class="picker-column" id="alarmMinutePicker">
+                            <!-- Minutes will be generated -->
+                        </div>
+                        <div class="picker-divider">:</div>
+                        <div class="picker-column" id="alarmSecondPicker">
+                            <!-- Seconds will be generated -->
+                        </div>
+                    </div>
+                    <div class="alarm-label-input">
+                        <input type="text" id="alarmLabel" placeholder="Alarm label (optional)">
+                    </div>
+                    <div class="alarm-repeat">
+                        <label class="repeat-toggle">
+                            <input type="checkbox" id="alarmRepeat">
+                            <span class="toggle-slider"></span>
+                            <span>Repeat Daily</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn cancel" id="cancelAlarmBtn">Cancel</button>
+                    <button class="modal-btn save" id="saveAlarmBtn">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add City Modal -->
+        <div class="modal" id="cityModal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add City</h3>
+                    <button class="modal-close" id="closeCityModal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="search-box">
+                        <input type="text" id="citySearch" placeholder="Search city...">
+                    </div>
+                    <div class="cities-search-results" id="citiesSearchResults">
+                        <!-- Search results will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for alarms -->
+    <audio id="alarmSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
